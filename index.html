@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificador y Generador de Contraseñas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #f5f5f5;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            color: #333;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+            width: 100%;
+        }
+        ul {
+            color: red;
+        }
+        .resultado {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Verificador y Generador de Contraseñas Seguras</h2>
+
+    <label for="password">Pon tu contraseña:</label>
+    <input type="text" id="password" placeholder="Escribe o genera una contraseña">
+
+    <button onclick="evaluar()">Evaluar Seguridad</button>
+    <button onclick="generar()">Generar Contraseña Segura</button>
+
+    <div id="resultado" class="resultado"></div>
+
+    <script>
+        function evaluar() {
+            const pwd = document.getElementById("password").value;
+            let puntos = 0;
+            let consejos = [];
+
+            if (pwd.length >= 8) puntos++; else consejos.push("Usa al menos 8 caracteres.");
+            if (/[A-Z]/.test(pwd)) puntos++; else consejos.push("Incluye letras mayúsculas.");
+            if (/[a-z]/.test(pwd)) puntos++; else consejos.push("Incluye letras minúsculas.");
+            if (/[0-9]/.test(pwd)) puntos++; else consejos.push("Incluye números.");
+            if (/[^A-Za-z0-9]/.test(pwd)) puntos++; else consejos.push("Incluye símbolos.");
+
+            const comunes = ["123456", "password", "12345678", "qwerty", "abc123"];
+            if (comunes.includes(pwd.toLowerCase())) consejos.push("La contraseña es demasiado común.");
+
+            const nivel = {
+                5: "Muy fuerte",
+                4: "Fuerte",
+                3: "Media",
+                2: "Débil",
+                1: "Muy débil",
+                0: "Muy débil"
+            }[puntos];
+
+            let resultado = `<h3>Seguridad: ${nivel}</h3>`;
+            if (consejos.length > 0) {
+                resultado += "<p>Consejos para mejorar:</p><ul>";
+                consejos.forEach(c => resultado += `<li>${c}</li>`);
+                resultado += "</ul>";
+            } else {
+                resultado += "<p>¡Tu contraseña es segura!</p>";
+            }
+
+            document.getElementById("resultado").innerHTML = resultado;
+        }
+
+        function generar() {
+            const longitud = 16;
+            const mayus = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const minus = "abcdefghijklmnopqrstuvwxyz";
+            const numeros = "0123456789";
+            const simbolos = "!@#$%^&*()_+[]{}<>?";
+            const todo = mayus + minus + numeros + simbolos;
+
+            let contraseña = "";
+            for (let i = 0; i < longitud; i++) {
+                contraseña += todo.charAt(Math.floor(Math.random() * todo.length));
+            }
+
+            document.getElementById("password").value = contraseña;
+            document.getElementById("resultado").innerHTML = "<p>Contraseña generada. Puedes evaluarla ahora.</p>";
+        }
+    </script>
+</body>
+</html>
